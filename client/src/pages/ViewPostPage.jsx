@@ -1,30 +1,18 @@
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "axios";
+import useBlogPosts from "../hooks/useBlogPosts";
+
 
 function ViewPostPage() {
   const navigate = useNavigate();
-
-  const [posts, setPosts] = useState([]);
-  const [isError, setIsError] = useState(null);
-  const [isLoading, setIsLoading] = useState(null);
-
-  const getPosts = async () => {
-    try {
-      setIsError(false);
-      setIsLoading(true);
-      const results = await axios("http://localhost:4000/posts");
-      setPosts(results.data.data);
-      setIsLoading(false);
-    } catch (error) {
-      setIsError(true);
-    }
-  };
-
+  const [posts , isError , isLoading , getPosts] = useBlogPosts()
+  
   useEffect(() => {
     getPosts();
   }, []);
-
+  console.log(posts);
+  
   return (
     <div>
       <h1>View Post Page</h1>
